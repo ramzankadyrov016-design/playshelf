@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayShelf — моя игровая коллекция</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">PlayShelf</a>
+    <nav class="nav" aria-label="Меню"><a href="admin.html" id="adminLink" hidden>Админ-панель</a></nav>
+    <div class="auth">
+      <span id="userName" class="user-name"></span>
+      <button id="loginBtn" class="btn">Войти</button>
+      <button id="logoutBtn" class="btn btn-ghost" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Что играю, что прошёл, что ждёт своей очереди</h1>
+      <p id="heroText">Личная полка игр с отметками о прохождении. Войдите, чтобы собрать свою коллекцию.</p>
+    </section>
+
+    <section id="app" hidden aria-label="Моя коллекция">
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Найти игру в коллекции" aria-label="Поиск">
+        <select id="platformFilter" aria-label="Фильтр по платформе"></select>
+        <button id="addBtn" class="btn">Добавить игру</button>
+      </div>
+      <div class="board">
+        <section class="col" data-status="playing"><h2>Играю <span id="n-playing"></span></h2><div class="cards" id="col-playing"></div></section>
+        <section class="col" data-status="done"><h2>Прошёл <span id="n-done"></span></h2><div class="cards" id="col-done"></div></section>
+        <section class="col" data-status="wish"><h2>Хочу пройти <span id="n-wish"></span></h2><div class="cards" id="col-wish"></div></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>PlayShelf — учебный проект по МДК 09.01. HTML, CSS, JavaScript, Firebase.</p></footer>
+
+  <dialog id="authDialog">
+    <form id="authForm" class="form">
+      <h2 id="authTitle">Вход</h2>
+      <label>Имя <input id="authName" type="text" autocomplete="nickname" hidden></label>
+      <label>E-mail <input id="authEmail" type="email" required autocomplete="email"></label>
+      <label>Пароль (от 6 символов) <input id="authPass" type="password" required minlength="6" autocomplete="current-password"></label>
+      <p id="authError" class="error" role="alert"></p>
+      <div class="row">
+        <button class="btn" type="submit" id="authSubmit">Войти</button>
+        <button class="btn btn-ghost" type="button" id="authSwitch">Создать аккаунт</button>
+        <button class="btn btn-ghost" type="button" data-close>Закрыть</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="formDialog">
+    <form id="entryForm" class="form">
+      <h2 id="formTitle">Новая игра</h2>
+      <label>Название <input id="fTitle" required maxlength="80"></label>
+      <label>Платформа <select id="fPlatform" required></select></label>
+      <label>Статус <select id="fStatus"><option value="playing">Играю</option><option value="done">Прошёл</option><option value="wish">Хочу пройти</option></select></label>
+      <label>Часов в игре <input id="fHours" type="number" min="0" max="9999" step="0.5" value="0"></label>
+      <label>Оценка (0 — без оценки) <input id="fScore" type="number" min="0" max="10" step="1" value="0"></label>
+      <label>Заметка <textarea id="fNote" rows="3" maxlength="300"></textarea></label>
+      <p id="formError" class="error" role="alert"></p>
+      <div class="row"><button class="btn" type="submit">Сохранить</button><button class="btn btn-ghost" type="button" data-close>Отмена</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

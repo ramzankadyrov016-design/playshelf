@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayShelf — админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">PlayShelf</a>
+    <nav class="nav"><a href="index.html">На сайт</a></nav>
+    <div class="auth"><span id="userName" class="user-name"></span></div>
+  </header>
+  <main>
+    <section class="hero"><h1>Админ-панель</h1><p>Все записи всех пользователей.</p></section>
+    <p id="denied" class="empty" hidden>Доступ закрыт. Войдите на сайте под e-mail администратора.</p>
+    <section id="panel" hidden>
+      <p id="summary"></p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Игра</th><th>Платформа</th><th>Статус</th><th>Часы</th><th>Владелец</th><th></th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
